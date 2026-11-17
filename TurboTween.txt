@@ -1,0 +1,36 @@
+local TurboTween = {}
+local function TypeDetector(class)
+	local split = tostring(class):lower():split(":")
+	if split[1] == "<vector3" then
+		return "Vector3"
+	elseif split[1] == "<vector2" then
+		return "Vector2"
+	elseif split[1] == "<color" then
+		return "Color"
+	elseif tonumber(class) ~= nil then
+		return "Number"
+	end
+end
+function TurboTween.tween(a: any, b: any, t: number, o: PTFunction, e: TweenTransition, d: TweenDirection)
+	if a and b and t then
+		local Type = TypeDetector(a)
+		local Mover = Tween.NewTween()
+		if e then
+			Mover:SetTrans(e)
+		end
+		if d then
+			Mover:SetDirection(d)
+		end
+		if Type == "Vector3" then
+			Mover:TweenVector3(a, b, t, o)
+		elseif Type == "Vector2" then
+			Mover:TweenVector2(a, b, t, o)
+		elseif Type == "Color" then
+			Mover:TweenColor(a, b, t, o)
+		elseif Type == "Number" then
+			Mover:TweenNumber(a, b, t, o)
+		end
+		return Mover
+	end
+end
+return TurboTween
